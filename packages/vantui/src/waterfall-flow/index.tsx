@@ -37,6 +37,9 @@ export function WaterfallFlow<TRecord extends BaseRecord = any>(
     return `calc((100% - ${widthGutter * (columnNum - 1)}px) / ${columnNum})`
   }, [columnNum, widthGutter])
 
+  // 列宽加上横向间距。用百分比让横坐标随容器宽度一起变化。
+  const columnStep = `((100% + ${widthGutter}px) / ${columnNum})`
+
   const style = useMemo(() => {
     return {
       width: '100%',
@@ -58,6 +61,7 @@ export function WaterfallFlow<TRecord extends BaseRecord = any>(
             renderItem={renderItem}
             attributes={attributes[item.key]!}
             width={itemWidth}
+            columnStep={columnStep}
             onResize={onResize}
             onRemove={onRemove}
             calculationDelay={calculationDelay}

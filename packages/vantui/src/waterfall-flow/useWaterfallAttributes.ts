@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef } from 'react'
+import { useEffect, useRef } from 'react'
 import { BaseRecord } from '../../types/waterfall-flow'
 import {
   Gutter,
@@ -50,15 +50,7 @@ export const useWaterfallAttributes = <TRecord extends BaseRecord>(
 ): AttributesRes<TRecord> => {
   const forceUpdate = useForceUpdate()
 
-  const [horizontalGutter, verticalGutter] = useMemo(() => {
-    if (Array.isArray(gutter)) {
-      return gutter
-    }
-    if (typeof gutter === 'number') {
-      return [gutter, gutter]
-    }
-    return [0, 0]
-  }, [gutter])
+  const verticalGutter = Array.isArray(gutter) ? gutter[1] : gutter
 
   // 记录每一项的位置信息
   const attributesRef = useRef(new Map<string, WaterfallFlowItemAttributes>())
@@ -90,7 +82,6 @@ export const useWaterfallAttributes = <TRecord extends BaseRecord>(
       attributesRef.current.set(item.key, {
         // 计算每一项的位置、宽高、列索引
         key: item.key,
-        left: minHeightIndex * (size.width + horizontalGutter),
         top: minHeight + increaseHeight,
         width: size.width,
         height: size.height,

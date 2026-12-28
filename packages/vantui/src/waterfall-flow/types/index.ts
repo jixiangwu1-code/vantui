@@ -5,7 +5,6 @@ export interface WaterfallFlowItemSize {
 
 export interface WaterfallFlowItemAttributes {
   key: string
-  left: number
   top: number
   width: number
   height: number
